@@ -1,0 +1,30 @@
+{
+  "n_items": 12094,
+  "n_users": 22363,
+  "min_count": 2,
+  "min_community": 30,
+  "resolution": 1.0,
+  "n_communities_total": 4672,
+  "n_concepts": 18,
+  "coverage": 0.5842566561931536,
+  "community_sizes": [
+    1641,
+    1090,
+    1044,
+    1017,
+    431,
+    345,
+    250,
+    231,
+    164,
+    141,
+    135,
+    129,
+    114,
+    99,
+    96,
+    58,
+    51,
+    30
+  ]
+}

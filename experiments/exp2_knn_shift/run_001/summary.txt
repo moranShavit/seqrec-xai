@@ -1,0 +1,7 @@
+Experiment 2 — KNN Shift
+jaccard_base__finetuned_k10                 mean=0.2604  median=0.2500
+jaccard_base__finetuned_k50                 mean=0.1940  median=0.1628
+jaccard_finetuned__finetuned_rated_k10      mean=0.8381  median=0.8182
+jaccard_finetuned__finetuned_rated_k50      mean=0.8262  median=0.8519
+jaccard_base__finetuned_rated_k10           mean=0.2573  median=0.2500
+jaccard_base__finetuned_rated_k50           mean=0.1911  median=0.1628

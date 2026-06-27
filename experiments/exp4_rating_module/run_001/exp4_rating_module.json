@@ -1,0 +1,45 @@
+{
+  "delta_norm_mean_all": 0.33638750079379187,
+  "delta_norm_mean_rating0": 0.27782925974398065,
+  "delta_norm_mean_rating_pos": 0.3365477215014151,
+  "svd_top1_energy": 0.787373471377637,
+  "svd_top3_energy": 0.8280330125722004,
+  "svd_dirs_for_90pct": 23,
+  "pc1_vs_rating": {
+    "pearson": 0.5119860451793947,
+    "spearman": 0.5846968821517932
+  },
+  "cos_v_svd1": 0.05900533509766051,
+  "proj_by_bucket": [
+    {
+      "rating": 1,
+      "n": 13,
+      "mean_proj": -0.1767286692110704
+    },
+    {
+      "rating": 2,
+      "n": 165,
+      "mean_proj": -0.07396889161326288
+    },
+    {
+      "rating": 3,
+      "n": 1129,
+      "mean_proj": -0.028318572870432344
+    },
+    {
+      "rating": 4,
+      "n": 6975,
+      "mean_proj": 0.0067676881201805695
+    },
+    {
+      "rating": 5,
+      "n": 3779,
+      "mean_proj": 0.06115662119922312
+    }
+  ],
+  "probe_r2": {
+    "base": 0.02031776926964606,
+    "finetuned": 0.05968001535943028,
+    "finetuned_rated": 0.8529844370909272
+  }
+}

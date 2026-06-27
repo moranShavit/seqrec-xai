@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=42"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seqrec-xai"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "seqrec @ file:///home/mshav/projects/seqrec",
+    "sentence-transformers",
+    "numpy",
+    "pandas",
+    "torch",
+    "umap-learn",
+    "matplotlib",
+    "scikit-learn",
+    "jupyter",
+    "ipykernel",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

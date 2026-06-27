@@ -1,0 +1,7 @@
+{
+  "n_products": 12094,
+  "vocab_size": 9151,
+  "total_content_masks": 94994,
+  "total_raw_masks": 119885,
+  "content_words_per_title_mean": 7.854638663800231
+}

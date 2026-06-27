@@ -1,0 +1,56 @@
+{
+  "aggregate": [
+    {
+      "family": "category",
+      "space": "base",
+      "auc": 0.8830364583333333,
+      "dcos": 0.10547446995270798,
+      "n_concepts": 6
+    },
+    {
+      "family": "category",
+      "space": "finetuned",
+      "auc": 0.8879739583333334,
+      "dcos": 0.1163389397596643,
+      "n_concepts": 6
+    },
+    {
+      "family": "category",
+      "space": "finetuned_rated",
+      "auc": 0.8888125000000001,
+      "dcos": 0.10839957686360698,
+      "n_concepts": 6
+    },
+    {
+      "family": "copurchase",
+      "space": "base",
+      "auc": 0.8596136522198986,
+      "dcos": 0.10857028785280219,
+      "n_concepts": 18
+    },
+    {
+      "family": "copurchase",
+      "space": "finetuned",
+      "auc": 0.925751279515298,
+      "dcos": 0.23009605276763395,
+      "n_concepts": 18
+    },
+    {
+      "family": "copurchase",
+      "space": "finetuned_rated",
+      "auc": 0.9274264915087647,
+      "dcos": 0.21519259080092984,
+      "n_concepts": 18
+    }
+  ],
+  "gain": {
+    "copurchase": {
+      "dcos_gain": 0.12152576491483176,
+      "auc_gain": 0.0661376272953994
+    },
+    "category": {
+      "dcos_gain": 0.010864469806956323,
+      "auc_gain": 0.004937500000000039
+    }
+  }
+}

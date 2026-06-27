@@ -1,0 +1,34 @@
+# --- Heavy data: NOT tracked (regenerate via src/seqrec_xai) ---
+
+# Embedding matrices and any raw arrays
+embeddings/
+*.npy
+*.npz
+
+# Large / compressed intermediate tables
+*.csv.gz
+
+# Oversized per-item CSVs (multi-MB; derived, regenerable)
+experiments/exp2_analysis/run_001/neighbor_signals_per_item_k50.csv
+experiments/exp3_procrustes/run_001/drift_per_item.csv
+
+# Raw datasets
+raw_data/
+data/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- OS / editor ---
+.DS_Store
+*.swp
+.idea/
+.vscode/

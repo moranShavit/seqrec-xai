@@ -1,0 +1,40 @@
+{
+  "selection": {
+    "base": {
+      "silhouette": 100,
+      "elbow": 75,
+      "calinski_harabasz": 5
+    },
+    "finetuned": {
+      "silhouette": 300,
+      "elbow": 75,
+      "calinski_harabasz": 5
+    },
+    "finetuned_rated": {
+      "silhouette": 300,
+      "elbow": 75,
+      "calinski_harabasz": 5
+    }
+  },
+  "common_k": 75,
+  "headline": {
+    "base": {
+      "intra_frac": 0.18067464232444763,
+      "mean_lift": 8.542532903844332,
+      "n_high_support": 36,
+      "coverage_high_support": 4578
+    },
+    "finetuned": {
+      "intra_frac": 0.3959432542324066,
+      "mean_lift": 31.352977055857206,
+      "n_high_support": 50,
+      "coverage_high_support": 5816
+    },
+    "finetuned_rated": {
+      "intra_frac": 0.40287938714027405,
+      "mean_lift": 31.58651706195623,
+      "n_high_support": 49,
+      "coverage_high_support": 5690
+    }
+  }
+}

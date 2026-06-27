@@ -1,0 +1,14 @@
+{
+  "base": {
+    "copurchase": -0.04755350574851036,
+    "category": 0.02572522684931755
+  },
+  "finetuned": {
+    "copurchase": 0.03443887457251549,
+    "category": 0.014123321510851383
+  },
+  "finetuned_rated": {
+    "copurchase": 0.03577866777777672,
+    "category": 0.014410746283829212
+  }
+}
