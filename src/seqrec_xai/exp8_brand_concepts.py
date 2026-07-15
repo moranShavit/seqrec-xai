@@ -15,6 +15,7 @@ from __future__ import annotations
 import ast
 import gzip
 import json
+import os
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -68,12 +69,26 @@ def run() -> None:
     embs = {sp: (lambda E: E / np.linalg.norm(E, axis=1, keepdims=True))(
         np.load(EMB_DIR / f"{sp}.npy").astype(np.float64)) for sp in SPACES}
 
-    # pick top-N brands by Exp-7 finetuned effect (is_brand, n>=MIN_N)
-    bt = brand_tokens(ids)
-    g = pd.read_csv(latest_run_dir("exp7_token_mask") / "word_effect_by_word.csv")
-    g = g[(g.word.isin(bt)) & (g.n >= MIN_N)].sort_values("eff_ft", ascending=False)
-    brands = g.head(N_TOP)["word"].tolist()
-    print(f"top-{N_TOP} brands (by finetuned masking effect, n>={MIN_N}): {brands}\n")
+    # word set to test: either an explicit override (EXP8_WORDS="olay,opi,...")
+    # or the default top-N brands by Exp-7 finetuned masking effect.
+    override = os.environ.get("EXP8_WORDS", "").strip()
+    toks_all = [set(t) for t in toks]
+    if override:
+        wanted = [w.strip().lower() for w in override.split(",") if w.strip()]
+        brands = [w for w in wanted if sum(w in ts for ts in toks_all) >= MIN_N]
+        dropped = [w for w in wanted if w not in brands]
+        print(f"EXP8_WORDS override -> {len(brands)} words with n>={MIN_N}: {brands}")
+        if dropped:
+            print(f"  dropped (fewer than {MIN_N} products): {dropped}")
+        print()
+    else:
+        # default: top-N brands (is_brand, n>=MIN_N) by finetuned effect
+        bt = brand_tokens(ids)
+        g = pd.read_csv(latest_run_dir("exp7_token_mask") / "word_effect_by_word.csv")
+        g = g[(g.word.isin(bt)) & (g.n >= MIN_N)].sort_values("eff_ft", ascending=False)
+        brands = g.head(N_TOP)["word"].tolist()
+        print(f"top-{N_TOP} brands (by finetuned masking effect, n>={MIN_N}): {brands}\n")
+    n_top = len(brands)
 
     rng = np.random.default_rng(SEED)
     rows, dist = [], {}
@@ -102,7 +117,8 @@ def run() -> None:
     print(df.to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 
     # --- plot: per brand, cosine to prototype — in-brand vs random, base vs finetuned ---
-    fig, axes = plt.subplots(1, N_TOP, figsize=(3.4 * N_TOP, 5), sharey=True)
+    fig, axes = plt.subplots(1, n_top, figsize=(3.4 * n_top, 5), sharey=True)
+    axes = np.atleast_1d(axes)
     pos_c = {"base": "#7fb3d3", "finetuned": "#e67e22"}
     for ax, brand in zip(axes, brands):
         data, labels, box_colors = [], [], []

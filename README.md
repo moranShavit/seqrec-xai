@@ -270,6 +270,63 @@ structure — it **sharpens faint textual groupings into isolated behavioral isl
 This is the Exp-1 anisotropy story made concrete at the brand level, and the visual
 capstone of the brand thesis.
 
+### Experiment 8 — Part B: is it really *brands*, or just *rare words*?
+
+**Hypothesis.** Part A used the top brands by Exp-7 effect, which happen to be rare
+(`eminence`, `wen` ≈ 30–50 products) — so the sharpening could be a small-sample / rare-word
+artifact rather than a genuine *brand* effect. Two controls settle it: **(A)** repeat on
+**frequent** brands (n = 100–219) — if the effect is about brands, it should survive; **(B)**
+repeat on the Exp-7 **losers** — frequent **product-type** words fine-tuning relies on *less*
+— which should behave the *opposite* way if the mechanism is "sharpen brands, dissolve
+product-types." Same held-out centroid + 5-fold CV as Part A; only the word set changes.
+
+**Results.**
+
+| round | word set (n each) | gap base → finetuned | held-out AUC base → finetuned |
+|---|---|---|---|
+| A: rare brands (orig.) | eminence…sigma (30–51) | 0.198 → 0.602 (**3.0×**) | 0.998 → 1.000 |
+| **A′: frequent brands** | olay, opi, neutrogena, gelish, covergirl (100–219) | 0.157 → 0.437 (**2.8×**) | 0.967 → 0.990 |
+| **B: product-types (losers)** | mascara, soap, shampoo, brush, cleanser, nail (218–1064) | 0.148 → 0.189 (1.3×) | **0.981 → 0.863** |
+
+![frequent brands sharpen](experiments/exp8_brand_concepts/run_002/exp8_brand_concepts.png)
+*Round A′ — frequent brands: in-brand cosine (colored) stays far above random (gray), and the
+gap widens sharply base → finetuned, just like the rare brands of Part A.*
+
+![product-types dissolve](experiments/exp8_brand_concepts/run_003/exp8_brand_concepts.png)
+*Round B — product-type losers: after fine-tuning the colored (in-type) boxes drop toward the
+gray (random) ones and AUC falls — the grouping dissolves. `nail` is the lone brand-like
+exception (a co-purchase ecosystem).*
+
+**Frequency is not the cause.** Frequent brands (A′) sharpen just as much as rare ones
+(2.8× vs 3.0×) — the effect tracks *brand-ness*, not rarity. And the losers (B) go the
+**opposite** way: the concept does **not** tighten, and by the threshold-free metric it
+actively *degrades* — held-out AUC drops for 5 of 6 words (`shampoo` 0.98 → 0.76) as each
+product-type's items **scatter apart** (`cos_in` shampoo 0.84 → 0.55). Fine-tuning *dissolves*
+product-type groupings while it tightens brand groupings — the two halves of the "what → brand"
+shift, made geometric. (Lone exception: `nail` behaves like a brand because nail-care is a
+self-contained **co-purchase ecosystem**, not a generic form-factor — Exp 3's "tool ecosystems"
+again; behavior sharpens it.)
+
+Per-word breakdown of Round B — `nail` alone keeps the mean positive:
+
+| word | n | gap base → ft | held-out AUC base → ft |
+|---|---|---|---|
+| mascara | 218 | 0.174 → 0.227 | 0.989 → 0.915 |
+| soap | 226 | 0.158 → 0.209 | 0.988 → 0.899 |
+| shampoo | 586 | 0.135 → **0.095** | 0.981 → **0.758** |
+| brush | 493 | 0.135 → 0.140 | 0.977 → 0.840 |
+| cleanser | 259 | 0.157 → **0.119** | 0.978 → 0.791 |
+| **nail** *(ecosystem)* | 1064 | 0.128 → **0.344** | 0.975 → 0.978 |
+| mean (all 6) | | 0.148 → 0.189 (1.27×) | 0.981 → 0.863 |
+| **mean (excl. `nail`)** | | **0.152 → 0.158 (1.04×)** | **0.983 → 0.841** |
+
+Drop the one ecosystem word and the product-type gap is **flat** (1.04×) while AUC falls
+harder (−0.14): the tiny +0.04 aggregate gain in Round B is entirely `nail`, not a real
+product-type effect.
+
+**Conclusion.** The brand-sharpening of Part A is a real **brand** effect, not a rare-word
+artifact: it holds for frequent brands and *reverses* for frequent product-type words.
+
 ---
 
 # Synthesis
@@ -291,7 +348,7 @@ One mechanism, triangulated from every angle:
 | Structure | co-purchase alignment doubles, category flat (TCAV) | Exp 5 |
 | Clusters | blind clusters capture 2× more co-purchase (intra 0.18→0.40) | Exp 6b |
 | **Words** | **product-type → brand reliance (causal)** | **Exp 7** |
-| **Geometry** | **brand contrast quadruples (gap 0.18→0.63)** | **Exp 8** |
+| **Geometry** | **brand contrast quadruples (gap 0.18→0.63); holds for frequent brands, reverses for product-types — brand effect, not rarity** | **Exp 8** |
 
 ---
 

@@ -463,7 +463,7 @@ The evidence, end to end:
 6. **You can see it.** UMAP co-purchase silhouette sign-flips (−0.05→+0.03) while category loosens — *Exp 6*. Unsupervised clusters capture far more co-purchase (intra-fraction 0.18→0.40), with a breadth↔strength trade-off (base = few-but-strong textual cores, finetuned = many-but-moderate behavioral) — *Exp 6b*.
 7. **It recommends better, and we know why.** As an item-item retriever, finetuned beats base at every depth (AUC 0.77→0.90, recall@10 +52%), the gain widening with depth (breadth) — *Exp 6c*.
 8. **The cause, word by word.** Token masking shows fine-tuning shifts reliance from product-type words (`mascara`, `dryer`, `soap` — anti-predictive of the *next* purchase) to brand tokens (~90% of top words; gainers ~96% brand) — *Exp 7*.
-9. **The brand shift, as geometry.** Brand concept vectors (held-out brand centroids) confirm it: fine-tuning turns faint textual brand groupings into isolated clusters — the cosine gap between a brand's products and random items ~quadruples (0.18→0.63, random falling from ~0.67 to ~0.28) — *Exp 8*.
+9. **The brand shift, as geometry.** Brand concept vectors (held-out brand centroids) confirm it: fine-tuning turns faint textual brand groupings into isolated clusters — the cosine gap between a brand's products and random items ~quadruples (0.18→0.63, random falling from ~0.67 to ~0.28). A frequency control (Part B) shows this is a *brand* effect, not a rare-word artifact: it holds for frequent brands (2.8×) and *reverses* for frequent product-type words (gap flat, AUC drops) — *Exp 8*.
 
 **The thesis in one line:** a generic text embedder, fine-tuned on purchase sequences, learns that **brand identity and co-purchase community — not product category or literal description — predict what a shopper buys next**, and reorganizes its 1024-d geometry accordingly; the optional rating module overlays a clean, separable quality dimension that makes star-rating linearly readable without disturbing the behavioral structure.
 
@@ -493,5 +493,32 @@ The evidence, end to end:
 This is the geometric, visual capstone of the brand thesis: the Exp-7 "brands drive the embedding" finding *is* tight, isolated brand clusters you can see (`exp8_brand_concepts.png`) — a clean figure for the final report.
 
 **Artifacts (in `experiments/exp8_brand_concepts/run_001/`):** `brand_concept_metrics.csv`, `exp8_brand_concepts.png` (per-brand in-brand vs random cosine, base vs finetuned)
+
+### Part B — is it *brands*, or just *rare words*?
+
+**Question:** the Part-A brands are rare (`eminence`, `wen` ≈ 30–51 products), so the sharpening could be a rare-word / small-sample artifact rather than a genuine *brand* effect. Two controls, same held-out-centroid + 5-fold-CV machinery, only the word set changes (via `EXP8_WORDS`): **(A′)** frequent brands (n = 100–219); **(B)** the Exp-7 *losers* — frequent **product-type** words fine-tuning relies on *less*.
+
+| round | word set (n each) | gap base → finetuned | held-out AUC base → finetuned |
+|---|---|---|---|
+| A: rare brands (Part A) | eminence…sigma (30–51) | 0.198 → 0.602 (**3.0×**) | 0.998 → 1.000 |
+| **A′: frequent brands** | olay, opi, neutrogena, gelish, covergirl (100–219) | 0.157 → 0.437 (**2.8×**) | 0.967 → 0.990 |
+| **B: product-types (losers)** | mascara, soap, shampoo, brush, cleanser, nail (218–1064) | 0.148 → 0.189 (1.3×) | **0.981 → 0.863** |
+
+Per-word Round B (`run_003`):
+
+| word | n | gap base → ft | AUC base → ft |
+|---|---|---|---|
+| mascara | 218 | 0.174 → 0.227 | 0.989 → 0.915 |
+| soap | 226 | 0.158 → 0.209 | 0.988 → 0.899 |
+| shampoo | 586 | 0.135 → **0.095** | 0.981 → **0.758** |
+| brush | 493 | 0.135 → 0.140 | 0.977 → 0.840 |
+| cleanser | 259 | 0.157 → **0.119** | 0.978 → 0.791 |
+| **nail** *(ecosystem)* | 1064 | 0.128 → **0.344** | 0.975 → 0.978 |
+| mean (all 6) | | 0.148 → 0.189 (1.27×) | 0.981 → 0.863 |
+| **mean (excl. `nail`)** | | **0.152 → 0.158 (1.04×)** | **0.983 → 0.841** |
+
+**Finding — frequency is not the cause.** Frequent brands (A′) sharpen essentially as much as the rare ones (2.8× vs 3.0×), so the effect tracks *brand-ness*, not rarity. The product-type losers (B) go the **opposite** way: the concept does not tighten, and by the threshold-free metric it *degrades* — held-out AUC drops for 5 of 6 words (`shampoo` 0.98 → 0.76) as each product-type's items scatter apart (`cos_in` shampoo 0.84 → 0.55). The lone exception, `nail`, behaves like a brand because nail-care is a self-contained **co-purchase ecosystem** (Exp 3's "tool ecosystems"), not a generic form-factor — and it single-handedly keeps the Round-B mean positive: drop it and the product-type gap is **flat** (0.152 → 0.158, 1.04×) while AUC falls harder (−0.14). Fine-tuning *dissolves* product-type groupings while it tightens brand groupings — the two halves of the "what → brand" shift made geometric.
+
+**Artifacts:** `experiments/exp8_brand_concepts/run_002/` (frequent brands A′), `run_003/` (product-types B) — each with `brand_concept_metrics.csv` + `exp8_brand_concepts.png`. Re-run any word set with `EXP8_WORDS="w1,w2,..." PYTHONPATH=src python -m seqrec_xai.exp8_brand_concepts`.
 
 ---
